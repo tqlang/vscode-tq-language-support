@@ -1,8 +1,8 @@
 {
-  "name": "abstract-language-support",
+  "name": "tq-language-support",
   "icon": "./assets/logo-stroke.png",
-  "displayName": "Abstract Language",
-  "description": "Full language support for the Abstract Programming Language",
+  "displayName": "tq Language",
+  "description": "Full language support for the tq Programming Language",
   "publisher": "abstractLang",
   "version": "0.0.1",
   
@@ -18,9 +18,9 @@
   "contributes": {
 
     "languages": [{
-      "id": "abstract",
-      "aliases": ["Abstract", "abstract"],
-      "extensions": [".a"],
+      "id": "tq",
+      "aliases": ["TQ", "tq"],
+      "extensions": [".tq"],
       "configuration": "./language-configuration.json",
 
       "icon": {
@@ -31,25 +31,25 @@
     }],
 
     "grammars": [{
-      "language": "abstract",
-      "scopeName": "source.abs",
-      "path": "./syntaxes/abstract.tmLanguage.json"
+      "language": "tq",
+      "scopeName": "source.tq",
+      "path": "./syntaxes/tq.tmLanguage.json"
     }],
 
     "semanticTokenScopes": [
         {
           "scopes": {
-            "keyword": ["keyword.control.abstract"],
-            "type": ["support.type.abstract"],
-            "struct": ["entity.name.class.abstract"],
-            "function": ["entity.name.function.abstract"],
-            "param": ["variable.parameter.abstract"]
+            "keyword": ["keyword.control.tq"],
+            "type": ["support.type.tq"],
+            "struct": ["entity.name.class.tq"],
+            "function": ["entity.name.function.tq"],
+            "param": ["variable.parameter.tq"]
           }
         }
     ],
 
     "configurationDefaults": {
-      "[abstract]" : {
+      "[tq]" : {
         "editor.insertSpaces": false,
         "editor.tabSize": 4
       }
@@ -59,6 +59,6 @@
 
   "repository": {
     "type": "git",
-    "url": "https://github.com/abstractLang/vscode-abstract-language-support"
+    "url": "https://github.com/tqlang/vscode-tq-language-support"
   }
 }

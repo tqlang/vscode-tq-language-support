@@ -1,6 +1,8 @@
 {
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-	"name": "Abstract",
+	"name": "tq",
+
+	"scopeName": "source.tq",
 
 	"patterns": [
 		{ "include": "#main" }
@@ -29,71 +31,95 @@
 		"keywords": {
 			"patterns": [
 				{
-					"name": "keyword.control.abstract",
+					"name": "keyword.control.tq",
 					"match": "\\b(func|struct|typedef|let|const)\\b"
 				},
 				{
-					"name": "keyword.control.abstract",
-					"match": "\\b(import|from|extends|implements|constructor|destructor)\\b"
+					"name": "keyword.control.tq",
+					"match": "\\b(from|import|case|extends|implements|constructor|destructor)\\b"
 				},
 				{
-					"name": "keyword.control.process.abstract",
+					"name": "keyword.control.process.tq",
 					"match": "\\b(if|elif|else|while|for|break|return)\\b"
 				},
 				{
-					"name": "keyword.control.trycatch.abstract",
+					"name": "keyword.control.trycatch.tq",
 					"match": "\\b(try|catch)\\b"
 				},
 				{
-					"name": "keyword.control.orelse.abstract",
+					"name": "keyword.control.orelse.tq",
 					"match": "\\b(\\?\\?)\\b"
+				},
+				{
+					"name": "keyword.control.lifetime.tq",
+					"match": "\\bdestroy\\b"
 				},
 				{
 					"patterns": [
 						{
-							"name": "support.type.abstract",
-							"match": "\\b([ui]([1-9]|[1-9][0-9]|1[0-9]{2}|2[0-5][0-9]|256|ptr))\\b"
+							"name": "support.type.tq",
+							"match": "\\b([ui]([1-9]|[1-9][0-9]|1[0-9]{2}|2[0-5][0-9]|256|)|int|uint)\\b"
 						},
 						{
-							"name": "support.type.abstract",
-							"match": "\\b(byte|f32|f64|float|double)\\b"
+							"name": "support.type.tq",
+							"match": "\\b(byte|f16|f32|f64|f128)\\b"
 						},
 						{
-							"name": "support.type.abstract",
+							"name": "support.type.tq",
 							"match": "\\b(string|char|bool|void|type|anytype|noreturn)\\b"
 						}
 					]
 				},
 				{
-					"name": "keyword.operator.abstract",
-					"match": "(\\+|-|\\*|\\/|%|==|!=|>=|<=|=|\\+=|-=|\\*=|\\/=|%=|and|or)"
+					"patterns": [
+						{
+							"name": "keyword.operator.tq",
+							"match": "(\\+|\\+%|\\+\\||-|-%|-\\||\\*|\\*%|\\*\\||\\/|\\/_|\\/^|%)"
+						},
+						{
+							"name": "keyword.operator.tq",
+							"match": "(==|===|!=|!==|>=|<=)"
+						},
+						{
+							"name": "keyword.operator.tq",
+							"match": "(=|\\+=|-=|\\*=|\\/=|%=)"
+						},
+						{
+							"name": "keyword.operator.tq",
+							"match": "(and|or)"
+						},
+						{
+							"name": "keyword.operator.tq",
+							"match": "(as)"
+						}
+					]
 				}
 			]
 		},
 
 		"attributes": {
-			"name": "support.modifier.abstract",
+			"name": "support.modifier.tq",
 			"match": "@[a-zA-Z_][a-zA-Z0-9_]*"
 		},
 
 		"constants": {
 			"patterns": [
 				{
-					"name": "constant.language.abstract",
+					"name": "constant.language.tq",
 					"match": "\\b(null|true|false)\\b"
 				},
 				{
 					"patterns": [
 						{
-							"name": "constant.numeric.hexadecimal.abstract",
+							"name": "constant.numeric.hexadecimal.tq",
 							"match": "\\b(0x[0-9a-fA-F_]+)\\b"
 						},
 						{
-							"name": "constant.numeric.binary.abstract",
+							"name": "constant.numeric.binary.tq",
 							"match": "\\b(0b[01_]+)\\b"
 						},
 						{
-							"name": "constant.numeric.decimal.abstract",
+							"name": "constant.numeric.decimal.tq",
 							"match": "\\b(\\d+.\\d+|\\d+)\\b"
 						}
 					]
@@ -102,13 +128,13 @@
 		},
 
 		"strings": {
-			"name": "string.quoted.double.abstract",
+			"name": "string.quoted.double.tq",
 			"begin": "\"",
 			"end": "\"",
 
 			"patterns": [
 				{
-					"name": "string.interpolated.abstract",
+					"name": "string.interpolated.tq",
 					"begin": "\\\\\\{",
 					"end": "}",
 
@@ -117,7 +143,7 @@
 					]
 				},
 				{
-					"name": "constant.character.escape.abstract",
+					"name": "constant.character.escape.tq",
 					"match": "\\\\."
 				}
 			]
@@ -126,17 +152,17 @@
 		"comments": {
 			"patterns": [
 				{
-					"name": "comment.block.abstract",
+					"name": "comment.block.tq",
 					"begin": "###",
 					"end": "###"
 				},
 				{
-					"name": "comment.documentation.abstract",
+					"name": "comment.documentation.tq",
 					"begin": "#\\?",
 					"end": "\n"
 				},
 				{
-					"name": "comment.line.abstract",
+					"name": "comment.line.tq",
 					"begin": "#",
 					"end": "\n"
 				}
@@ -144,16 +170,14 @@
 		},
 
 		"calls": {
-			"name": "entity.name.function.abstract",
+			"name": "entity.name.function.tq",
 			"match": "[a-zA-Z_][a-zA-Z0-9_]*(?=\\()"
 		},
 
 		"names": {
-			"name": "variable.other.abstract",
+			"name": "variable.other.tq",
             "match": "\\w+"
 		}
 
-	},
-
-	"scopeName": "source.abs"
+	}
 }
