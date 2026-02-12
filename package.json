@@ -1,9 +1,9 @@
 {
   "name": "tq-language-support",
-  "icon": "./assets/logo-stroke.png",
+  "icon": "./assets/logo.png",
   "displayName": "tq Language",
   "description": "Full language support for the tq Programming Language",
-  "publisher": "abstractLang",
+  "publisher": "tqlang",
   "version": "0.0.1",
   
   "engines": {

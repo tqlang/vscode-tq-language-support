@@ -4,7 +4,7 @@ const { FoldingProvider } = require("./foldingProvider");
 const { DecorationManager } = require("./decorationsProvider");
 
 function activate(context) {
-    const selector = { language: 'abstract', scheme: 'file' };
+    const selector = { language: 'tq', scheme: 'file' };
 
     const tokenProvider = new TokenProvider();
     const foldingProvider = new FoldingProvider();
