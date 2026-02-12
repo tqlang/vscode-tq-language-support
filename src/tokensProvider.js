@@ -35,8 +35,8 @@ class TokenProvider {
     }
 
     tokenMap = {
-        "import":     "importKeyword",
         "from":       "fromKeyword",
+        "import":     "importKeyword",
 
         "let":        "letKeyword",
         "const":      "constKeyword",
@@ -44,7 +44,6 @@ class TokenProvider {
         "struct":     "structKeyword",
         "typedef":    "typedefKeyword",
         "extends":    "extendsKeyword",
-        "enum":       "enumKeyword",
         "switch":     "switchKeyword",
         "match":      "matchKeyword",
 
