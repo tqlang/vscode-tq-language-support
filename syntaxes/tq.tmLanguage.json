@@ -21,8 +21,8 @@
 			"patterns": [
 				{ "include": "#strings" },
 				{ "include": "#attributes" },
-				{ "include": "#keywords" },
 				{ "include": "#constants" },
+				{ "include": "#keywords" },
 				{ "include": "#calls" },
 				{ "include": "#names" }
 			]
@@ -72,10 +72,13 @@
 				},
 				{
 					"patterns": [
-						{
-							"name": "keyword.operator.tq",
-							"match": "(\\+|\\+%|\\+\\||-|-%|-\\||\\*|\\*%|\\*\\||\\/|\\/_|\\/^|%)"
-						},
+						{ "name": "keyword.operator.tq", "match": "(\\+%|\\+\\||\\+)" },
+						{ "name": "keyword.operator.tq", "match": "(\\-%|\\-\\||\\-)" },
+						{ "name": "keyword.operator.tq", "match": "(\\*\\*|\\*)" },
+						{ "name": "keyword.operator.tq", "match": "(\\/_|\\/\\^|\\/)" },
+						{ "name": "keyword.operator.tq", "match": "(\\+\\+|--)" },
+						{ "name": "keyword.operator.tq", "match": "(&|\\||\\^|~|!)" },
+						
 						{
 							"name": "keyword.operator.tq",
 							"match": "(==|===|!=|!==|>=|<=)"
@@ -86,11 +89,7 @@
 						},
 						{
 							"name": "keyword.operator.tq",
-							"match": "(and|or)"
-						},
-						{
-							"name": "keyword.operator.tq",
-							"match": "(as)"
+							"match": "\\b(and|or|as)\\b"
 						}
 					]
 				}
@@ -144,7 +143,11 @@
 				},
 				{
 					"name": "constant.character.escape.tq",
-					"match": "\\\\."
+					"match": "(\\\\x[0-9a-fA-F_][0-9a-fA-F_])"
+				},
+				{
+					"name": "constant.character.escape.tq",
+					"match": "(\\\\.)"
 				}
 			]
 		},

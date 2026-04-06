@@ -192,18 +192,22 @@ class TokenProvider {
                 let curr = tokens.shift();
 
                 if (curr.type == 'constKeyword' || curr.type == 'letKeyword') {
-                    let type = this.parseExpression(tokens);
+                    
+                    let maybeType = this.parseExpression(tokens);
+                    if (!maybeType) continue;
 
-                    let starttkn = type[0];
-                    let endtkn = type[type.length -1];
+                    if (tokens[0] && tokens[0].type == "identifier") {
+                        let starttkn = type[0];
+                        let endtkn = type[type.length -1];
 
-                    parsed.push({
-                        type: 'type',
-                        lineStart: starttkn.startLine,
-                        lineEnd: endtkn.endLine,
-                        colStart: starttkn.startCol,
-                        colEnd: endtkn.endCol
-                    });
+                        parsed.push({
+                            type: 'type',
+                            lineStart: starttkn.startLine,
+                            lineEnd: endtkn.endLine,
+                            colStart: starttkn.startCol,
+                            colEnd: endtkn.endCol
+                        });
+                    }   
 
                 }
 
@@ -223,13 +227,13 @@ class TokenProvider {
                     if (tokens[0].type != 'leftParenthesis') continue;
                     tokens.shift();
                     
-                    //console.log("Parsing parameters...");
                     while (true) {
                         let ptype = this.parseExpression(tokens);
                         let pname = tokens.shift();
 
                         for (let i of ptype) this.output.appendLine(`${i.type} ${i.value}`);
 
+                        if (!ptype || ptype.length === 0) continue;
                         let pstarttkn = ptype[0];
                         let pendtkn = ptype[ptype.length -1];
                         
@@ -314,30 +318,26 @@ class TokenProvider {
         let exptks = [];
 
         while(true) {
-            if (tokens[0].type == 'identifier')
+            if (tokens[0] && tokens[0].type == 'identifier')
                 exptks.push(tokens.shift());
 
-            else if (tokens[0].type == 'leftParenthesis') {
+            else if (tokens[0] && tokens[0].type == 'leftParenthesis') {
                 exptks.push(tokens.shift());
                 
                 while (true) {
-                    exptks.concat(parseExpression());
+                    exptks.push(...this.parseExpression());
                     
-                    if (tokens[0].type == 'comma') exptks.push(tokens.shift());
+                    if (tokens[0] && tokens[0].type == 'comma') exptks.push(tokens.shift());
                     else break;
                 }
-
-                if (tokens[0].type == 'rightParenthesis') exptks.push(tokens.shift());
+                
+                if (tokens[0] && tokens[0].type == 'rightParenthesis') exptks.push(tokens.shift());
             }
             else break;
 
 
-            if (tokens[0].type == 'dot')
-                exptks.push(tokens.shift());
-
-            else if ((tokens[0].type == 'leftParenthesis'))
-                continue;
-
+            if (tokens[0] && tokens[0].type == 'dot') exptks.push(tokens.shift());
+            else if (tokens[0] &&tokens[0].type == 'leftParenthesis') continue;
             else break;
         }
 
