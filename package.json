@@ -17,6 +17,73 @@
     ],
 
     "contributes": {
+        "breakpoints": [
+            { "language": "tq" }
+        ],
+        "debuggers": [
+            {
+                "type": "tq",
+                "label": "tq",
+                "languages": ["tq"],
+                "configurationAttributes": {
+                    "launch": {
+                        "properties": {
+                            "buildFile": {
+                                "type": "string",
+                                "description": "The build file of the project. When empty, the setting 'tq.server.buildFile' or the build.toml in the folder is used.",
+                                "default": "${workspaceFolder}/build.toml"
+                            },
+                            "args": {
+                                "type": "array",
+                                "items": { "type": "string" },
+                                "description": "Arguments of the program.",
+                                "default": []
+                            },
+                            "cwd": {
+                                "type": "string",
+                                "description": "The working directory of the program. By default, the folder of its assembly."
+                            },
+                            "env": {
+                                "type": "object",
+                                "description": "Environment variables of the program.",
+                                "additionalProperties": { "type": "string" }
+                            },
+                            "stopAtEntry": {
+                                "type": "boolean",
+                                "description": "Stops at the start of the program.",
+                                "default": false
+                            },
+                            "console": {
+                                "type": "string",
+                                "enum": ["internalConsole", "integratedTerminal", "externalTerminal"],
+                                "description": "Where the program runs and reads from.",
+                                "default": "internalConsole"
+                            }
+                        }
+                    }
+                },
+                "initialConfigurations": [
+                    {
+                        "type": "tq",
+                        "request": "launch",
+                        "name": "Debug the tq program",
+                        "buildFile": "${workspaceFolder}/build.toml"
+                    }
+                ],
+                "configurationSnippets": [
+                    {
+                        "label": "tq: Debug the program",
+                        "description": "Builds the project and debugs its root module",
+                        "body": {
+                            "type": "tq",
+                            "request": "launch",
+                            "name": "Debug the tq program",
+                            "buildFile": "\\${workspaceFolder}/build.toml"
+                        }
+                    }
+                ]
+            }
+        ],
     "commands": [
       {
         "command": "tq.showServerOutput",
@@ -62,7 +129,7 @@
                 "tq.server.command": {
                     "type": "string",
                     "default": "tqc",
-                    "description": "The executable of the Tq language server (`tqc lsp`). Use `dotnet` with `tq.server.args` to run the compiler from a .dll."
+                    "description": "The compiler (`tqc`): runs as the language server (`tqc lsp`) and builds the project to run or debug it. Use `dotnet` with `tq.server.args` to run the compiler from a .dll."
                 },
                 "tq.server.args": {
                     "type": "array",
@@ -70,7 +137,7 @@
                         "type": "string"
                     },
                     "default": [],
-                    "description": "Arguments put before `lsp` (for example the path of Tqc.CLI.dll when the command is `dotnet`)."
+                    "description": "Arguments put before the compiler's own (`lsp`, `build_toml`): for example the path of Tqc.CLI.dll when the command is `dotnet`."
                 },
                 "tq.trace.server": {
                     "type": "string",
@@ -126,6 +193,7 @@
     },
 
     "dependencies": {
+        "smol-toml": "^1.4.0",
         "vscode-languageclient": "^9.0.1"
     },
 
