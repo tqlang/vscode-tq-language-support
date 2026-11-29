@@ -12,7 +12,7 @@ class TokenProvider {
     output = undefined;
 
     constructor() {
-        this.output = vscode.window.createOutputChannel("Abstract tokenizer");
+        this.output = vscode.window.createOutputChannel("tq - tokenizer");
     }
 
     provideDocumentSemanticTokens(document) {
