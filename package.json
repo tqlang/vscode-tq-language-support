@@ -50,6 +50,17 @@
           "default": [],
           "description": "Arguments put before `lsp` (for example the path of Tqc.CLI.dll when the command is `dotnet`)."
         },
+        "tq.trace.server": {
+          "type": "string",
+          "enum": ["off", "messages", "verbose"],
+          "default": "off",
+          "enumDescriptions": [
+            "Nothing is traced.",
+            "The method and the time of each message between the editor and the server.",
+            "The messages with their content (parameters and results)."
+          ],
+          "description": "Traces the messages between the editor and the language server, in the output channel 'tq - language server (trace)'."
+        },
         "tq.server.buildFile": {
           "type": "string",
           "default": "",

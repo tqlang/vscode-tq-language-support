@@ -9,3 +9,4 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - Syncing the grammar with the compiler: `delete`, `match`, `default`, `new`, `protocol`, `is`, `iptr`/`uptr`/`f80`/`opaque`/`label`, shift, wrap and saturating operators, `..`, `=>`, `⋏ ⋎ ⊕`; removed `destroy` and `catch`
 - Language client: the extension starts `tqc lsp` (settings `tq.server.command`, `tq.server.args`, `tq.server.buildFile`) and shows its diagnostics
 - `for`/`in`, and the property accessors `get`/`set`; the server colors names by what the compiler resolved (semantic tokens)
+- Setting `tq.trace.server` (off, messages, verbose) traces the messages between the editor and the language server

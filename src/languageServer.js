@@ -5,11 +5,13 @@ const { LanguageClient, TransportKind } = require('vscode-languageclient/node');
 class LanguageServer {
 
     output = undefined;
+    trace = undefined;
     /** @type {LanguageClient | undefined} */
     client;
 
     constructor() {
         this.output = vscode.window.createOutputChannel("tq - language server", { log: true });
+        this.trace = vscode.window.createOutputChannel("tq - language server (trace)");
     }
 
     async startLanguageServer(context) {
@@ -35,7 +37,9 @@ class LanguageServer {
             {
                 documentSelector: [
                     { scheme: 'file', language: 'tq' }
-                ]
+                ],
+                // The messages in both directions, as the setting 'tq.trace.server' asks.
+                traceOutputChannel: this.trace
             }
         );
 
