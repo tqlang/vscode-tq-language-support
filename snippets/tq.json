@@ -1,0 +1,21 @@
+{
+    "Bitwise AND": {
+        "prefix": "\\bitwise.and",
+        "aliases": [ "\\band" ],
+        "body": "⋏",
+        "description": "Bitwise and character"
+    },
+    "Bitwise OR": {
+        "prefix": "\\bitwise.or",
+        "aliases": [ "\\bor" ],
+        "body": "⋎",
+        "description": "Bitwise OR operator"
+    },
+    "Exclusive OR": {
+        "prefix": "\\bitwise.xor",
+        "aliases": [ "\\bxor" ],
+        "body": "⊕",
+        "description": "Exclusive disjunction"
+    }
+
+}
