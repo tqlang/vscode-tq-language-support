@@ -117,13 +117,13 @@
 		"strings": {
 			"name": "string.quoted.double.tq",
 			"begin": "\"",
-			"end": "\"|(?=\\n)",
+			"end": "\"|$",
 
 			"patterns": [
 				{
 					"name": "string.interpolated.tq",
 					"begin": "\\\\\\{",
-					"end": "}",
+					"end": "}|$",
 
 					"patterns": [
 						{ "include": "#code" }
