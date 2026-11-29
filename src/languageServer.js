@@ -13,8 +13,6 @@ class LanguageServer {
     }
 
     async startLanguageServer(context) {
-        this.output.debug("Initializing language server...");
-
         const config = vscode.workspace.getConfiguration('tq.server');
         const buildFile = config.get('buildFile');
 
