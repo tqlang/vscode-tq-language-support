@@ -35,12 +35,12 @@ function readManifest(buildFile) {
 }
 
 /**
- * Runs `<command> <args> build_toml <buildFile>`; `onOutput` gets what it writes.
+ * Runs `<command> <args> build_toml <buildFile> <extraArgs>`; `onOutput` gets what it writes.
  * @returns {Promise<number>} the exit code of the compiler
  */
-function runCompiler(command, args, buildFile, onOutput) {
+function runCompiler(command, args, buildFile, onOutput, extraArgs = []) {
     return new Promise((resolve, reject) => {
-        const child = spawn(command, [...args, 'build_toml', buildFile], { cwd: path.dirname(buildFile) });
+        const child = spawn(command, [...args, 'build_toml', buildFile, ...extraArgs], { cwd: path.dirname(buildFile) });
         child.stdout.on('data', data => onOutput(data.toString()));
         child.stderr.on('data', data => onOutput(data.toString()));
         child.on('error', reject);

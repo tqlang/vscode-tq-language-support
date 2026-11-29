@@ -52,7 +52,7 @@ class TqDebugConfigurationProvider {
             return undefined;
         }
 
-        const assembly = await this.build(buildFile);
+        const assembly = await this.build(buildFile, !noDebug);
         if (!assembly) return undefined;
 
         const cwd = config.cwd ?? path.dirname(assembly);
@@ -76,18 +76,15 @@ class TqDebugConfigurationProvider {
             env: config.env,
             console: config.console ?? 'internalConsole',
             stopAtEntry: !!config.stopAtEntry,
-            // The compiler does not mark its assemblies as built for debugging, so the debugger would take them for code
-            // that is not the user's, and skip the breakpoints.
-            justMyCode: false,
-            suppressJITOptimizations: true,
         };
     }
 
     /**
-     * Builds the project, showing the compiler's output; the assembly of the root module if it worked.
+     * Builds the project, showing the compiler's output; the assembly of the root module if it worked. With `debug`, the assemblies
+     * are marked for debugging (`--debug`), which is what makes the debugger stop in them.
      * @returns {Promise<string | undefined>}
      */
-    async build(buildFile) {
+    async build(buildFile, debug) {
         const config = vscode.workspace.getConfiguration('tq.server');
         const command = config.get('command', 'tqc');
         const args = config.get('args', []);
@@ -100,12 +97,13 @@ class TqDebugConfigurationProvider {
         }
 
         this.output.clear();
-        this.output.appendLine(`> ${command} ${[...args, 'build_toml', buildFile].join(' ')}`);
+        const extraArgs = debug ? ['--debug'] : [];
+        this.output.appendLine(`> ${command} ${[...args, 'build_toml', buildFile, ...extraArgs].join(' ')}`);
 
         const code = await vscode.window.withProgress(
             { location: vscode.ProgressLocation.Notification, title: `Building ${path.basename(buildFile)}` },
             async () => {
-                try { return await runCompiler(command, args, buildFile, text => this.output.append(text)); }
+                try { return await runCompiler(command, args, buildFile, text => this.output.append(text), extraArgs); }
                 catch (err) {
                     this.output.appendLine(`Could not run '${command}': ${err.message}`);
                     return undefined;
