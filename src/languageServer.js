@@ -9,9 +9,62 @@ class LanguageServer {
     /** @type {LanguageClient | undefined} */
     client;
 
+    /** The state of the project of each document, as the server tells: `tq/status`. By the uri of the document. */
+    statuses = new Map();
+    /** Why the server is not running, if it is not. */
+    serverError = undefined;
+
     constructor() {
         this.output = vscode.window.createOutputChannel("tq - language server", { log: true });
         this.trace = vscode.window.createOutputChannel("tq - language server (trace)");
+
+        this.status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
+        this.status.command = 'tq.showServerOutput';
+    }
+
+    /** The status bar item and the command that opens the log. */
+    register(context) {
+        context.subscriptions.push(
+            this.status,
+            vscode.commands.registerCommand('tq.showServerOutput', () => this.output.show(true)),
+            vscode.window.onDidChangeActiveTextEditor(() => this.updateStatus())
+        );
+    }
+
+    /** Shows how the project of the file in the editor is: analysed, something to look at, or the server not running. */
+    updateStatus() {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor || editor.document.languageId !== 'tq') {
+            this.status.hide();
+            return;
+        }
+
+        const state = this.serverError
+            ? { level: 'error', message: this.serverError }
+            : this.statuses.get(editor.document.uri.toString());
+
+        switch (state?.level) {
+            case 'ok':
+                this.status.text = '$(check) tq';
+                this.status.tooltip = 'tq language server: the project of this file is analysed';
+                this.status.backgroundColor = undefined;
+            break;
+            case 'warning':
+                this.status.text = '$(warning) tq';
+                this.status.tooltip = state.message;
+                this.status.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
+            break;
+            case 'error':
+                this.status.text = '$(error) tq';
+                this.status.tooltip = state.message;
+                this.status.backgroundColor = new vscode.ThemeColor('statusBarItem.errorBackground');
+            break;
+            default:
+                this.status.text = '$(sync) tq';
+                this.status.tooltip = 'tq language server: waiting for the analysis';
+                this.status.backgroundColor = undefined;
+        }
+        this.status.show();
     }
 
     async startLanguageServer(context) {
@@ -43,17 +96,31 @@ class LanguageServer {
             }
         );
 
+        this.statuses.clear();
+        this.serverError = undefined;
+        this.client.onNotification('tq/status', status => {
+            // The server writes the uri its way; the editor's own form is what the documents have.
+            this.statuses.set(vscode.Uri.parse(status.uri).toString(), status);
+            this.updateStatus();
+        });
+
         try {
             await this.client.start();
             this.output.info("Language server initialized");
         }
         catch (err) {
             this.client = undefined;
-            this.output.error(
+            const message =
                 `Could not start the tq language server ('${executable.command} ${args.join(' ')}'): ${err.message}. ` +
-                `Set 'tq.server.command' (and 'tq.server.args') to the compiler.`
-            );
+                `Set 'tq.server.command' (and 'tq.server.args') to the compiler.`;
+            this.output.error(message);
+
+            this.serverError = message;
+            vscode.window.showErrorMessage(message, 'Open settings').then(choice => {
+                if (choice) vscode.commands.executeCommand('workbench.action.openSettings', 'tq.server');
+            });
         }
+        this.updateStatus();
     }
 
     async stop() {

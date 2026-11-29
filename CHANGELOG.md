@@ -9,3 +9,4 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - Language client: the extension starts `tqc lsp` (settings `tq.server.command`, `tq.server.args`, `tq.server.buildFile`) and shows its diagnostics
 - `for`/`in`, and the property accessors `get`/`set`; the server colors names by what the compiler resolved (semantic tokens)
 - Setting `tq.trace.server` (off, messages, verbose) traces the messages between the editor and the language server
+- Status bar item for the language server (analysed, warning or error with what is wrong; click to open the log), and a message when the server cannot start or the project is not found

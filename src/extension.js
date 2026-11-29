@@ -21,6 +21,7 @@ function activate(context) {
         decorationManager.updateDecorations(editor);
     };
 
+    languageServer.register(context);
     languageServer.startLanguageServer(context);
 
     context.subscriptions.push(

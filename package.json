@@ -17,6 +17,12 @@
     ],
 
     "contributes": {
+    "commands": [
+      {
+        "command": "tq.showServerOutput",
+        "title": "tq: Show the language server output"
+      }
+    ],
         "languages": [
             {
                 "id": "tq",
