@@ -18,7 +18,7 @@ class LanguageServer {
         this.output = vscode.window.createOutputChannel("tq - language server", { log: true });
         this.trace = vscode.window.createOutputChannel("tq - language server (trace)");
 
-        this.status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
+        this.status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
         this.status.command = 'tq.showServerOutput';
     }
 
