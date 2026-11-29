@@ -32,64 +32,52 @@
 			"patterns": [
 				{
 					"name": "keyword.control.tq",
-					"match": "\\b(func|struct|typedef|let|const)\\b"
+					"match": "\\b(func|struct|protocol|typedef|let|const)\\b"
 				},
 				{
 					"name": "keyword.control.tq",
-					"match": "\\b(from|import|case|extends|implements|constructor|destructor)\\b"
+					"match": "\\b(from|import|case|default|extends|implements|constructor|destructor|new)\\b"
 				},
 				{
 					"name": "keyword.control.process.tq",
-					"match": "\\b(if|elif|else|while|for|break|return)\\b"
+					"match": "\\b(if|elif|else|while|match|break|return)\\b"
 				},
 				{
 					"name": "keyword.control.trycatch.tq",
-					"match": "\\b(try|catch)\\b"
+					"match": "\\btry\\b"
 				},
 				{
 					"name": "keyword.control.orelse.tq",
-					"match": "\\b(\\?\\?)\\b"
+					"match": "\\?\\?"
 				},
 				{
 					"name": "keyword.control.lifetime.tq",
-					"match": "\\bdestroy\\b"
+					"match": "\\bdelete\\b"
 				},
 				{
 					"patterns": [
 						{
 							"name": "support.type.tq",
-							"match": "\\b([ui]([1-9]|[1-9][0-9]|1[0-9]{2}|2[0-5][0-9]|256|)|int|uint)\\b"
+							"match": "\\b([ui]([1-9]|[1-9][0-9]|1[0-9]{2}|2[0-5][0-9]|256)|int|uint|iptr|uptr)\\b"
 						},
 						{
 							"name": "support.type.tq",
-							"match": "\\b(byte|f16|f32|f64|f128)\\b"
+							"match": "\\b(byte|f16|f32|f64|f80|f128)\\b"
 						},
 						{
 							"name": "support.type.tq",
-							"match": "\\b(string|char|bool|void|type|anytype|noreturn)\\b"
+							"match": "\\b(string|char|bool|void|opaque|label|type|anytype|noreturn)\\b"
 						}
 					]
 				},
 				{
 					"patterns": [
-						{ "name": "keyword.operator.tq", "match": "(\\+%|\\+\\||\\+)" },
-						{ "name": "keyword.operator.tq", "match": "(\\-%|\\-\\||\\-)" },
-						{ "name": "keyword.operator.tq", "match": "(\\*\\*|\\*)" },
-						{ "name": "keyword.operator.tq", "match": "(\\/_|\\/\\^|\\/)" },
-						{ "name": "keyword.operator.tq", "match": "(\\+\\+|--)" },
-						{ "name": "keyword.operator.tq", "match": "(&|\\||\\^|~|!)" },
-						
+						{ "name": "keyword.operator.tq", "match": "(\\*\\*[%|]?|\\*[%|=]?|<<%?|>>%?|\\+[%|+=]?|-[%|\\-=]?|/[_^=]?|%=?)" },
+						{ "name": "keyword.operator.tq", "match": "(===|==|!==|!=|<=|>=|=>|\\.\\.)" },
+						{ "name": "keyword.operator.tq", "match": "(=|&|\\||\\^|~|!|\\?|⋏|⋎|⊕)" },
 						{
 							"name": "keyword.operator.tq",
-							"match": "(==|===|!=|!==|>=|<=)"
-						},
-						{
-							"name": "keyword.operator.tq",
-							"match": "(=|\\+=|-=|\\*=|\\/=|%=)"
-						},
-						{
-							"name": "keyword.operator.tq",
-							"match": "\\b(and|or|as)\\b"
+							"match": "\\b(and|or|as|is)\\b"
 						}
 					]
 				}
@@ -119,7 +107,7 @@
 						},
 						{
 							"name": "constant.numeric.decimal.tq",
-							"match": "\\b(\\d+.\\d+|\\d+)\\b"
+							"match": "\\b(\\d[\\d_]*\\.\\d[\\d_]*|\\d[\\d_]*)\\b"
 						}
 					]
 				}
@@ -129,7 +117,7 @@
 		"strings": {
 			"name": "string.quoted.double.tq",
 			"begin": "\"",
-			"end": "\"",
+			"end": "\"|(?=\\n)",
 
 			"patterns": [
 				{
