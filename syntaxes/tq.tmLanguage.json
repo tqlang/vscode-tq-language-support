@@ -40,7 +40,7 @@
 				},
 				{
 					"name": "keyword.control.process.tq",
-					"match": "\\b(if|elif|else|while|match|break|return)\\b"
+					"match": "\\b(if|elif|else|while|for|in|match|break|return)\\b"
 				},
 				{
 					"name": "keyword.control.trycatch.tq",
@@ -53,6 +53,10 @@
 				{
 					"name": "keyword.control.lifetime.tq",
 					"match": "\\bdelete\\b"
+				},
+				{
+					"name": "keyword.other.accessor.tq",
+					"match": "\\b(get|set)\\b(?=\\s*(=|\\{|;|$))"
 				},
 				{
 					"patterns": [
