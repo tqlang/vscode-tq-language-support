@@ -1,11 +1,11 @@
 const vscode = require('vscode');
-const { LanguageClient } = require('vscode-languageclient/node');
 const { TokenProvider, legend } = require('./tokensProvider');
 const { FoldingProvider } = require("./foldingProvider");
 const { DecorationManager } = require("./decorationsProvider");
 const { LanguageServer } = require('./languageServer');
 
-/** @type {LanguageClient | undefined} */
+/** @type {LanguageServer | undefined} */
+let languageServer;
 
 function activate(context) {
     const selector = { language: 'tq', scheme: 'file' };
@@ -13,13 +13,15 @@ function activate(context) {
     const tokenProvider = new TokenProvider();
     const foldingProvider = new FoldingProvider();
     const decorationManager = new DecorationManager();
-    const languageServer = new LanguageServer();
+    languageServer = new LanguageServer();
 
     const updateDecorations = () => {
         var editor = vscode.window.activeTextEditor;
 
         decorationManager.updateDecorations(editor);
     };
+
+    languageServer.startLanguageServer(context);
 
     context.subscriptions.push(
         vscode.languages.registerDocumentSemanticTokensProvider(selector, tokenProvider, legend),

@@ -5,10 +5,11 @@ const { LanguageClient, TransportKind } = require('vscode-languageclient/node');
 class LanguageServer {
 
     output = undefined;
+    /** @type {LanguageClient | undefined} */
     client;
 
     constructor() {
-        this.output = vscode.window.createOutputChannel("tq - language server");
+        this.output = vscode.window.createOutputChannel("tq - language server", { log: true });
     }
 
     async startLanguageServer(context) {
@@ -26,7 +27,7 @@ class LanguageServer {
             transport: TransportKind.stdio
         };
 
-        client = new LanguageClient(
+        this.client = new LanguageClient(
             'tq',
             'tq Language Server',
             {
@@ -41,11 +42,11 @@ class LanguageServer {
         );
 
         try {
-            await client.start();
+            await this.client.start();
             this.output.info("Language server initialized");
         }
         catch (err) {
-            client = undefined;
+            this.client = undefined;
             this.output.error(
                 `Could not start the tq language server ('${executable.command} ${args.join(' ')}'): ${err.message}. ` +
                 `Set 'tq.server.command' (and 'tq.server.args') to the compiler.`
