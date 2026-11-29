@@ -36,6 +36,28 @@
       "path": "./syntaxes/tq.tmLanguage.json"
     }],
 
+    "configuration": {
+      "title": "tq",
+      "properties": {
+        "tq.server.command": {
+          "type": "string",
+          "default": "tqc",
+          "description": "The executable of the Tq language server (`tqc lsp`). Use `dotnet` with `tq.server.args` to run the compiler from a .dll."
+        },
+        "tq.server.args": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Arguments put before `lsp` (for example the path of Tqc.CLI.dll when the command is `dotnet`)."
+        },
+        "tq.server.buildFile": {
+          "type": "string",
+          "default": "",
+          "description": "The build file to analyse. When empty, the nearest build.toml above each file is used."
+        }
+      }
+    },
+
     "semanticTokenScopes": [
         {
           "scopes": {
@@ -55,6 +77,10 @@
       }
     }
 
+  },
+
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
   },
 
   "repository": {
