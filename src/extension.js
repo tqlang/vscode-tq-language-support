@@ -3,6 +3,7 @@ const { TokenProvider, legend } = require('./tokensProvider');
 const { FoldingProvider } = require("./foldingProvider");
 const { DecorationManager } = require("./decorationsProvider");
 const { LanguageServer } = require('./languageServer');
+const { registerDebugging } = require('./debug');
 
 /** @type {LanguageServer | undefined} */
 let languageServer;
@@ -21,6 +22,7 @@ function activate(context) {
         decorationManager.updateDecorations(editor);
     };
 
+    registerDebugging(context);
     languageServer.register(context);
     languageServer.startLanguageServer(context);
 
