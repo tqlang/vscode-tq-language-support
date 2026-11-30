@@ -126,7 +126,7 @@
 			"patterns": [
 				{
 					"name": "string.interpolated.tq",
-					"begin": "\\\\\\\\{",
+					"begin": "\\\\\\{",
 					"end": "}|$",
 
 					"patterns": [
