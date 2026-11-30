@@ -11,3 +11,4 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - Setting `tq.trace.server` (off, messages, verbose) traces the messages between the editor and the language server
 - Status bar item for the language server (analysed, warning or error with what is wrong; click to open the log), and a message when the server cannot start or the project is not found
 - Build and run: F5 builds the project with the compiler and debugs its root module with the debugger of .NET (breakpoints in the .tq files, needs the C# extension); Ctrl+F5 runs it in a terminal. Debug type `tq`, breakpoints in `.tq` files
+- Status bar item to choose the build file among the `build.toml` and `build.*.toml` of the folder (kept for the workspace); the language server and the build before debugging use it
