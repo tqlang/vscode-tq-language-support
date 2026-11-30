@@ -76,6 +76,9 @@ class TqDebugConfigurationProvider {
             env: config.env,
             console: config.console ?? 'internalConsole',
             stopAtEntry: !!config.stopAtEntry,
+            // The debug console is for the output of the program: not for the modules and threads the runtime loads and ends.
+            // `logging` in the launch configuration changes it.
+            logging: { moduleLoad: false, threadExit: false, processExit: false, ...config.logging },
         };
     }
 

@@ -53,6 +53,11 @@
                                 "description": "Environment variables of the program.",
                                 "additionalProperties": { "type": "string" }
                             },
+                            "logging": {
+                                "type": "object",
+                                "description": "What the debugger writes to the debug console besides the output of the program (the options 'logging' of the .NET debugger). Modules loading, threads and the process ending are off by default.",
+                                "default": { "moduleLoad": false, "threadExit": false, "processExit": false }
+                            },
                             "stopAtEntry": {
                                 "type": "boolean",
                                 "description": "Stops at the start of the program.",
