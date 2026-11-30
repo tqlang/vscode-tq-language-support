@@ -13,7 +13,7 @@ class DecorationManager {
     }
 
     updateDecorations(editor) {
-        if (editor.document.languageId === 'abstract')
+        if (editor.document.languageId === 'tq')
             this.applyDecorations(editor);
         else
             this.clearDecorations(editor);

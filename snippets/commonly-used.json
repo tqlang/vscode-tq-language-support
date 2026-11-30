@@ -1,0 +1,31 @@
+{
+    "@public": {
+        "prefix": [ "public", "pub" ],
+        "body": "@public $0",
+        "description": "Public attribute"
+    },
+
+    "@private": {
+        "prefix": [ "private" ],
+        "body": "@private $0",
+        "description": "Private attribute"
+    },
+
+    "@virtual": {
+        "prefix": [ "virtual" ],
+        "body": "@virtual $0",
+        "description": "Virtual attribute"
+    },
+
+    "@override": {
+        "prefix": [ "override" ],
+        "body": "@override $0",
+        "description": "Override attribute"
+    },
+
+    "@class": {
+        "prefix": [ "class" ],
+        "body": "@class $0",
+        "description": "Class attribute"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "Main Function": {
+        "prefix": "main",
+        "body": [
+            "func main() {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Creates the entry point"
+    }
+}

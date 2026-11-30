@@ -11,18 +11,15 @@
     "engines": {
         "vscode": "^1.103.0"
     },
+    "dependencies": {
+        "vscode-languageclient": "^9.0.1"
+    },
 
     "categories": [
         "Programming Languages"
     ],
 
     "contributes": {
-    "commands": [
-      {
-        "command": "tq.showServerOutput",
-        "title": "tq: Show the language server output"
-      }
-    ],
         "languages": [
             {
                 "id": "tq",
@@ -42,10 +39,12 @@
         ],
 
         "snippets": [
-            {
-                "language": "tq",
-                "path": "./snippets/tq.json"
-            }
+            { "language": "tq", "path": "./snippets/commonly-used.json" },
+            { "language": "tq", "path": "./snippets/definitions.json" },
+            { "language": "tq", "path": "./snippets/expressions.json" },
+            { "language": "tq", "path": "./snippets/misc.json" },
+            { "language": "tq", "path": "./snippets/miss.json" },
+            { "language": "tq", "path": "./snippets/special-chars.json" }
         ],
 
         "grammars": [
@@ -53,6 +52,13 @@
                 "language": "tq",
                 "scopeName": "source.tq",
                 "path": "./syntaxes/tq.tmLanguage.json"
+            }
+        ],
+
+        "commands": [
+            {
+                "command": "tq.showServerOutput",
+                "title": "tq: Show the language server output"
             }
         ],
 
@@ -123,10 +129,6 @@
                 "editor.tabSize": 4
             }
         }
-    },
-
-    "dependencies": {
-        "vscode-languageclient": "^9.0.1"
     },
 
     "repository": {

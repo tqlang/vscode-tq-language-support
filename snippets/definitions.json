@@ -1,0 +1,69 @@
+{
+    "Import": {
+        "prefix": [ "from", "import" ],
+        "body": [
+            "from ${1:Namespace} import $2",
+            "$0"
+        ]
+    },
+
+    "Function": {
+        "prefix": [ "function", "fn", "fun", "func" ],
+        "body": [
+            "func ${1:name}($2) $3 {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Declares a function"
+    },
+
+    "Struct": {
+        "prefix": [ "structure", "struct" ],
+        "body": [
+            "struct ${1:Name} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Declares a structure"
+    },
+
+    "Protocol": {
+        "prefix": [ "protocol", "interface" ],
+        "body": [
+            "protocol ${1:Name} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Declares a protocol"
+    },
+
+    "Typedef": {
+        "prefix": [ "typedef", "enum" ],
+        "body": [
+            "typedef ${1:Name} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Declares a typedef"
+    },
+
+    "Constructor": {
+        "prefix": [ "constructor", "ctor" ],
+        "body": [
+            "constructor() {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Declaras a constructor"
+    },
+
+    "Destructor": {
+        "prefix": [ "destructor", "dtor" ],
+        "body": [
+            "destructor() {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Declaras a destructor"
+    }
+}

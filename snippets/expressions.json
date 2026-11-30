@@ -1,0 +1,42 @@
+{
+    "While": {
+        "prefix": "while",
+        "body": [
+            "while ${1:Condition} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "While statement"
+    },
+
+    "While-For": {
+        "prefix": [ "while-for", "wfor" ],
+        "body": [
+            "while ${1:Initialization} : ${2:Condition} : ${3:Step} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "While statement"
+    },
+
+    "For": {
+        "prefix": [ "for", "foreach" ],
+        "body": [
+            "for ${1:variables} in ${2:Collection} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "For statement"
+    },
+
+    "Match": {
+        "prefix": [ "match", "switch" ],
+        "body": [
+            "match (${1:value}) {",
+            "\tcase $0",
+            "\t#default => ...",
+            "}"
+        ],
+        "description": "Match expression"
+    }
+}

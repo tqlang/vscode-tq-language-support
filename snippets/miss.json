@@ -1,0 +1,6 @@
+{
+    "Destroy": {
+        "prefix": [ "delete" ],
+        "body": "destroy $0"
+    }
+}
