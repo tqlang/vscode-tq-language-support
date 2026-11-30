@@ -18,7 +18,6 @@ function activate(context) {
 
     const updateDecorations = () => {
         var editor = vscode.window.activeTextEditor;
-
         decorationManager.updateDecorations(editor);
     };
 

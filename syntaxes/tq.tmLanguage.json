@@ -126,8 +126,18 @@
 			"patterns": [
 				{
 					"name": "string.interpolated.tq",
-					"begin": "\\\\\\\\{",
-					"end": "}|$",
+					"begin": "(\\\\\\{)",
+					"beginCaptures": {
+						"1": {
+							"name": "constant.character.escape.tq"
+						}
+					},
+					"end": "(\\})|$",
+					"endCaptures": {
+						"1": {
+							"name": "constant.character.escape.tq"
+						}
+					},
 
 					"patterns": [
 						{ "include": "#code" }
