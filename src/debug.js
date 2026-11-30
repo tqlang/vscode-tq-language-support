@@ -11,7 +11,9 @@ const DOTNET_DEBUGGER_EXTENSIONS = ['ms-dotnettools.csharp', 'ms-dotnettools.csd
  */
 class TqDebugConfigurationProvider {
 
-    constructor() {
+    /** @param {import('./buildFileSelection').BuildFileSelection} buildFiles */
+    constructor(buildFiles) {
+        this.buildFiles = buildFiles;
         this.output = vscode.window.createOutputChannel('tq - build');
     }
 
@@ -39,7 +41,7 @@ class TqDebugConfigurationProvider {
             ?? vscode.workspace.workspaceFolders?.[0]?.uri.fsPath
             ?? (vscode.window.activeTextEditor ? path.dirname(vscode.window.activeTextEditor.document.uri.fsPath) : undefined);
 
-        const buildFile = findBuildFile(folderPath, config.buildFile || vscode.workspace.getConfiguration('tq.server').get('buildFile'));
+        const buildFile = findBuildFile(folderPath, this.buildFiles.current(folderPath) || config.buildFile || vscode.workspace.getConfiguration('tq.server').get('buildFile'));
         if (!buildFile) {
             vscode.window.showErrorMessage(
                 `No build.toml in '${folderPath ?? 'the workspace'}'. Set 'buildFile' in the launch configuration or 'tq.server.buildFile'.`);
@@ -149,8 +151,8 @@ function quote(text) {
 }
 
 /** Registers the `tq` debug type. */
-function registerDebugging(context) {
-    const provider = new TqDebugConfigurationProvider();
+function registerDebugging(context, buildFiles) {
+    const provider = new TqDebugConfigurationProvider(buildFiles);
     context.subscriptions.push(
         vscode.debug.registerDebugConfigurationProvider('tq', provider),
         provider.output

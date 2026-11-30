@@ -14,7 +14,9 @@ class LanguageServer {
     /** Why the server is not running, if it is not. */
     serverError = undefined;
 
-    constructor() {
+    /** @param {import('./buildFileSelection').BuildFileSelection} buildFiles */
+    constructor(buildFiles) {
+        this.buildFiles = buildFiles;
         this.output = vscode.window.createOutputChannel("tq - language server", { log: true });
         this.trace = vscode.window.createOutputChannel("tq - language server (trace)");
 
@@ -69,7 +71,8 @@ class LanguageServer {
 
     async startLanguageServer(context) {
         const config = vscode.workspace.getConfiguration('tq.server');
-        const buildFile = config.get('buildFile');
+        // What the user chose in the status bar comes before the setting.
+        const buildFile = this.buildFiles.current() ?? config.get('buildFile');
 
         const args = [...config.get('args', []), 'lsp'];
         if (buildFile) args.push(`--build-file=${buildFile}`);

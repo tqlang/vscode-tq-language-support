@@ -35,7 +35,7 @@
                         "properties": {
                             "buildFile": {
                                 "type": "string",
-                                "description": "The build file of the project. When empty, the setting 'tq.server.buildFile' or the build.toml in the folder is used.",
+                                "description": "The build file of the project. The build file chosen in the status bar comes first; when there is none and this is empty, the setting 'tq.server.buildFile' or the build.toml in the folder is used.",
                                 "default": "${workspaceFolder}/build.toml"
                             },
                             "args": {
@@ -132,6 +132,10 @@
 
         "commands": [
             {
+                "command": "tq.selectBuildFile",
+                "title": "tq: Choose the build file"
+            },
+            {
                 "command": "tq.showServerOutput",
                 "title": "tq: Show the language server output"
             }
@@ -175,7 +179,7 @@
                 "tq.server.buildFile": {
                     "type": "string",
                     "default": "",
-                    "description": "The build file to analyse. When empty, the nearest build.toml above each file is used."
+                    "description": "The build file to analyse. The build file chosen in the status bar comes first. When empty, the nearest build.toml above each file is used."
                 }
             }
         },

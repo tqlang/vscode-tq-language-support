@@ -4,6 +4,7 @@ const { FoldingProvider } = require("./foldingProvider");
 const { DecorationManager } = require("./decorationsProvider");
 const { LanguageServer } = require('./languageServer');
 const { registerDebugging } = require('./debug');
+const { BuildFileSelection } = require('./buildFileSelection');
 
 /** @type {LanguageServer | undefined} */
 let languageServer;
@@ -14,7 +15,8 @@ function activate(context) {
     const tokenProvider = new TokenProvider();
     const foldingProvider = new FoldingProvider();
     const decorationManager = new DecorationManager();
-    languageServer = new LanguageServer();
+    const buildFiles = new BuildFileSelection(context);
+    languageServer = new LanguageServer(buildFiles);
 
     const updateDecorations = () => {
         var editor = vscode.window.activeTextEditor;
@@ -22,7 +24,8 @@ function activate(context) {
         decorationManager.updateDecorations(editor);
     };
 
-    registerDebugging(context);
+    buildFiles.register(context);
+    registerDebugging(context, buildFiles);
     languageServer.register(context);
     languageServer.startLanguageServer(context);
 
@@ -31,6 +34,8 @@ function activate(context) {
         vscode.languages.registerFoldingRangeProvider(selector, foldingProvider),
         vscode.window.onDidChangeTextEditorVisibleRanges(updateDecorations),
         vscode.window.onDidChangeActiveTextEditor(updateDecorations),
+
+        buildFiles.onDidChange(() => languageServer.restart(context)),
 
         vscode.workspace.onDidChangeConfiguration(async event => {
             if (!event.affectsConfiguration('tq.server')) return;
