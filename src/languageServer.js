@@ -1,23 +1,28 @@
 const vscode = require('vscode');
-const { LanguageClient, TransportKind } = require('vscode-languageclient/node');
+const {
+    LanguageClient,
+    TransportKind,
+    ErrorAction,
+    CloseAction,
+    State
+} = require('vscode-languageclient/node');
 
 /** Starts `tqc lsp`: the language server of the compiler, that reports the errors of the project. */
 class LanguageServer {
 
     output = undefined;
+    err = undefined;
     trace = undefined;
-    /** @type {LanguageClient | undefined} */
     client;
 
-    /** The state of the project of each document, as the server tells: `tq/status`. By the uri of the document. */
     statuses = new Map();
-    /** Why the server is not running, if it is not. */
     serverError = undefined;
 
     /** @param {import('./buildFileSelection').BuildFileSelection} buildFiles */
     constructor(buildFiles) {
         this.buildFiles = buildFiles;
         this.output = vscode.window.createOutputChannel("tq - language server", { log: true });
+        this.err = vscode.window.createOutputChannel("tq - language server - err", { log: true });
         this.trace = vscode.window.createOutputChannel("tq - language server (trace)");
 
         this.status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
@@ -94,15 +99,42 @@ class LanguageServer {
                 documentSelector: [
                     { scheme: 'file', language: 'tq' }
                 ],
-                // The messages in both directions, as the setting 'tq.trace.server' asks.
-                traceOutputChannel: this.trace
+
+                outputChannel: this.output,
+                traceOutputChannel: this.trace,
+
+                errorHandler: {
+                    error: (error, message, count) => {
+                        this.err.error('[LSP ERROR]');
+                        this.err.error(error.stack ?? String(error));
+                        this.err.error(JSON.stringify(message));
+                        this.err.error(`Count: ${count}`);
+
+                        return { action: ErrorAction.Continue };
+                    },
+
+                    closed: () => {
+                        this.err.error('[LSP CLOSED]');
+                        this.err.show();
+
+                        return { action: CloseAction.DoNotRestart };
+                    }
+                }
             }
         );
+
+        this.client.onDidChangeState(({ oldState, newState }) => {
+            this.output.info(`[State] ${State[oldState]} -> ${State[newState]}`);
+
+            if (newState === State.Stopped) {
+                this.err.error('Language client stopped.');
+                this.err.show();
+            }
+        });
 
         this.statuses.clear();
         this.serverError = undefined;
         this.client.onNotification('tq/status', status => {
-            // The server writes the uri its way; the editor's own form is what the documents have.
             this.statuses.set(vscode.Uri.parse(status.uri).toString(), status);
             this.updateStatus();
         });

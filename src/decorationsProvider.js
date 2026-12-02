@@ -13,22 +13,34 @@ class DecorationManager {
     }
 
     updateDecorations(editor) {
-        if (editor.document.languageId === 'tq')
+        if (!editor) return;
+
+        if (editor.document.languageId === 'tq') {
             this.applyDecorations(editor);
-        else
-            this.clearDecorations(editor);
+            return;
+        }
+
+        
+        this.clearDecorations(editor);
     }
 
     applyDecorations(editor) {
         const decorations = [];
-        const visibleRanges = editor.visibleRanges;
+        const document = editor.document;
 
-        for (let i = 0; i < editor.document.lineCount; i++) {
-            const lineText = editor.document.lineAt(i).text.trimEnd();
+        for (const visibleRange of editor.visibleRanges) {
+            const start = visibleRange.start.line;
+            const end = Math.min(visibleRange.end.line, document.lineCount - 1);
 
-            if (lineText.endsWith('{') && this.isLineCollapsed(i, visibleRanges)) {
-                const range = new vscode.Range(i, lineText.length, i, lineText.length + 4);
-                decorations.push(range);
+            for (let i = start; i <= end; i++) {
+                const lineText = document.lineAt(i).text.trimEnd();
+
+                if (
+                    lineText.endsWith('{') &&
+                    this.isLineCollapsed(i, editor.visibleRanges)
+                ) {
+                    decorations.push(new vscode.Range(i, lineText.length, i, lineText.length + 4));
+                }
             }
         }
 
@@ -40,7 +52,9 @@ class DecorationManager {
 
     isLineCollapsed(lineNumber, visibleRanges) {
         return !visibleRanges.some(range =>
-            lineNumber+1 >= range.start.line && lineNumber+1 <= range.end.line);
+            lineNumber + 1 >= range.start.line &&
+            lineNumber + 1 <= range.end.line
+        );
     }
 }
 

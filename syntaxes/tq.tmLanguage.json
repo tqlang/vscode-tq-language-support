@@ -43,8 +43,12 @@
 					"match": "\\b(if|elif|else|while|for|in|match|break|return)\\b"
 				},
 				{
-					"name": "keyword.control.trycatch.tq",
+					"name": "keyword.control.try.tq",
 					"match": "\\btry\\b"
+				},
+				{
+					"name": "keyword.control.catch.tq",
+					"match": "\\bcatch\\b"
 				},
 				{
 					"name": "keyword.control.orelse.tq",
@@ -52,7 +56,7 @@
 				},
 				{
 					"name": "keyword.control.lifetime.tq",
-					"match": "\\bdelete\\b"
+					"match": "\\destroy\\b"
 				},
 				{
 					"name": "keyword.other.accessor.tq",
@@ -79,10 +83,7 @@
 						{ "name": "keyword.operator.tq", "match": "(\\*\\*[%|]?|\\*[%|=]?|<<%?|>>%?|\\+[%|+=]?|-[%|\\-=]?|/[_^=]?|%=?)" },
 						{ "name": "keyword.operator.tq", "match": "(===|==|!==|!=|<=|>=|=>|\\.\\.)" },
 						{ "name": "keyword.operator.tq", "match": "(=|&|\\||\\^|~|!|\\?|⋏|⋎|⊕)" },
-						{
-							"name": "keyword.operator.tq",
-							"match": "\\b(and|or|as|is)\\b"
-						}
+						{ "name": "keyword.operator.tq", "match": "\\b(and|or|as|is)\\b" }
 					]
 				}
 			]

@@ -1,5 +1,4 @@
 const vscode = require('vscode');
-const { TokenProvider, legend } = require('./tokensProvider');
 const { FoldingProvider } = require("./foldingProvider");
 const { DecorationManager } = require("./decorationsProvider");
 const { LanguageServer } = require('./languageServer');
@@ -12,12 +11,12 @@ let languageServer;
 function activate(context) {
     const selector = { language: 'tq', scheme: 'file' };
 
-    const tokenProvider = new TokenProvider();
     const foldingProvider = new FoldingProvider();
     const decorationManager = new DecorationManager();
     const buildFiles = new BuildFileSelection(context);
     languageServer = new LanguageServer(buildFiles);
 
+    
     const updateDecorations = () => {
         var editor = vscode.window.activeTextEditor;
         decorationManager.updateDecorations(editor);
@@ -29,7 +28,6 @@ function activate(context) {
     languageServer.startLanguageServer(context);
 
     context.subscriptions.push(
-        vscode.languages.registerDocumentSemanticTokensProvider(selector, tokenProvider, legend),
         vscode.languages.registerFoldingRangeProvider(selector, foldingProvider),
         vscode.window.onDidChangeTextEditorVisibleRanges(updateDecorations),
         vscode.window.onDidChangeActiveTextEditor(updateDecorations),
