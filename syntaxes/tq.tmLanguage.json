@@ -20,6 +20,7 @@
 		"code": {
 			"patterns": [
 				{ "include": "#strings" },
+				{ "include": "#characters" },
 				{ "include": "#attributes" },
 				{ "include": "#constants" },
 				{ "include": "#keywords" },
@@ -44,7 +45,7 @@
 				},
 				{
 					"name": "keyword.control.trycatch.tq",
-					"match": "\\btry\\b"
+					"match": "\\b(try|catch|throw)\\b"
 				},
 				{
 					"name": "keyword.control.orelse.tq",
@@ -52,7 +53,7 @@
 				},
 				{
 					"name": "keyword.control.lifetime.tq",
-					"match": "\\bdelete\\b"
+					"match": "\\b(delete|defer|errdefer)\\b"
 				},
 				{
 					"name": "keyword.other.accessor.tq",
@@ -70,7 +71,7 @@
 						},
 						{
 							"name": "support.type.tq",
-							"match": "\\b(string|char|bool|void|opaque|label|type|anytype|noreturn)\\b"
+							"match": "\\b(string|char|char16|bool|void|opaque|label|type|anytype|noreturn|error)\\b"
 						}
 					]
 				},
@@ -78,10 +79,10 @@
 					"patterns": [
 						{ "name": "keyword.operator.tq", "match": "(\\*\\*[%|]?|\\*[%|=]?|<<%?|>>%?|\\+[%|+=]?|-[%|\\-=]?|/[_^=]?|%=?)" },
 						{ "name": "keyword.operator.tq", "match": "(===|==|!==|!=|<=|>=|=>|\\.\\.)" },
-						{ "name": "keyword.operator.tq", "match": "(=|&|\\||\\^|~|!|\\?|⋏|⋎|⊕)" },
+						{ "name": "keyword.operator.tq", "match": "(=|&|\\||\\^|~|!|\\?|:|⋏|⋎|⊕)" },
 						{
 							"name": "keyword.operator.tq",
-							"match": "\\b(and|or|as|is)\\b"
+							"match": "\\b(and|or|as|is|not)\\b"
 						}
 					]
 				}
@@ -116,6 +117,20 @@
 					]
 				}
 			]
+		},
+
+		"characters": {
+			"match": "(')(\\\\u\\{[0-9a-fA-F]+\\}|\\\\.|[^\\\\'\\n]|')(')",
+			"captures": {
+				"1": { "name": "punctuation.definition.string.begin.tq" },
+				"2": {
+					"patterns": [
+						{ "name": "constant.character.escape.tq", "match": "\\\\.*" },
+						{ "name": "constant.character.tq", "match": ".+" }
+					]
+				},
+				"3": { "name": "punctuation.definition.string.end.tq" }
+			}
 		},
 
 		"strings": {
