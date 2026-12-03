@@ -20,6 +20,7 @@
 		"code": {
 			"patterns": [
 				{ "include": "#strings" },
+				{ "include": "#characters" },
 				{ "include": "#attributes" },
 				{ "include": "#constants" },
 				{ "include": "#keywords" },
@@ -45,17 +46,30 @@
 				{
 					"name": "keyword.control.try.tq",
 					"match": "\\btry\\b"
+
 				},
 				{
 					"name": "keyword.control.catch.tq",
 					"match": "\\bcatch\\b"
 				},
 				{
+					"name": "keyword.control.throw.tq",
+					"match": "\\throw\\b"
+				},
+				{
 					"name": "keyword.control.orelse.tq",
 					"match": "\\?\\?"
 				},
 				{
-					"name": "keyword.control.lifetime.tq",
+					"name": "keyword.control.lifetime.destroy.tq",
+					"match": "\\destroy\\b"
+				},
+				{
+					"name": "keyword.control.lifetime.defer.tq",
+					"match": "\\destroy\\b"
+				},
+				{
+					"name": "keyword.control.lifetime.errdefer.tq",
 					"match": "\\destroy\\b"
 				},
 				{
@@ -74,7 +88,7 @@
 						},
 						{
 							"name": "support.type.tq",
-							"match": "\\b(string|char|bool|void|opaque|label|type|anytype|noreturn)\\b"
+							"match": "\\b(string|char|char16|bool|void|opaque|label|type|anytype|noreturn|error)\\b"
 						}
 					]
 				},
@@ -83,7 +97,7 @@
 						{ "name": "keyword.operator.tq", "match": "(\\*\\*[%|]?|\\*[%|=]?|<<%?|>>%?|\\+[%|+=]?|-[%|\\-=]?|/[_^=]?|%=?)" },
 						{ "name": "keyword.operator.tq", "match": "(===|==|!==|!=|<=|>=|=>|\\.\\.)" },
 						{ "name": "keyword.operator.tq", "match": "(=|&|\\||\\^|~|!|\\?|⋏|⋎|⊕)" },
-						{ "name": "keyword.operator.tq", "match": "\\b(and|or|as|is)\\b" }
+						{ "name": "keyword.operator.tq", "match": "\\b(and|or|as|is(?:\\s+not)?)\\b" }
 					]
 				}
 			]
@@ -117,6 +131,20 @@
 					]
 				}
 			]
+		},
+
+		"characters": {
+			"match": "(')(\\\\u\\{[0-9a-fA-F]+\\}|\\\\.|[^\\\\'\\n]|')(')",
+			"captures": {
+				"1": { "name": "punctuation.definition.string.begin.tq" },
+				"2": {
+					"patterns": [
+						{ "name": "constant.character.escape.tq", "match": "\\\\.*" },
+						{ "name": "constant.character.tq", "match": ".+" }
+					]
+				},
+				"3": { "name": "punctuation.definition.string.end.tq" }
+			}
 		},
 
 		"strings": {
