@@ -23,9 +23,9 @@
         "description": "Override attribute"
     },
 
-    "@class": {
-        "prefix": [ "class" ],
-        "body": "@class $0",
-        "description": "Class attribute"
+    "@refonly": {
+        "prefix": [ "refonly" ],
+        "body": "@refonly $0",
+        "description": "Reference-only struct attribute"
     }
 }
