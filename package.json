@@ -180,6 +180,18 @@
                     "type": "string",
                     "default": "",
                     "description": "The build file to analyse. The build file chosen in the status bar comes first. When empty, the nearest build.toml above each file is used."
+                },
+                "tq.run.args": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "default": [],
+                    "description": "Arguments passed to the program when it is run or debugged (F5, Ctrl+F5). The `args` of a launch configuration replace them."
+                },
+                "tq.run.env": {
+                    "type": "object",
+                    "additionalProperties": { "type": "string" },
+                    "default": {},
+                    "description": "Environment variables of the program when it is run or debugged (F5, Ctrl+F5). The `env` of a launch configuration is added to them, and wins when both set the same one."
                 }
             }
         },

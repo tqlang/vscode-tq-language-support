@@ -58,11 +58,14 @@ class TqDebugConfigurationProvider {
         if (!assembly) return undefined;
 
         const cwd = config.cwd ?? path.dirname(assembly);
-        const args = config.args ?? [];
+        // The settings are for F5 with no launch.json; a launch configuration replaces the arguments and adds to the variables.
+        const run = vscode.workspace.getConfiguration('tq.run', folder?.uri);
+        const args = (config.args ?? run.get('args', [])).map(String);
+        const env = { ...run.get('env', {}), ...config.env };
 
         if (noDebug) {
             // Run without the debugger: a terminal the user can read from and close.
-            const terminal = vscode.window.createTerminal({ name: 'tq', cwd, env: config.env });
+            const terminal = vscode.window.createTerminal({ name: 'tq', cwd, env });
             terminal.show();
             terminal.sendText(`dotnet ${quote(assembly)} ${args.map(quote).join(' ')}`.trimEnd());
             return undefined;
@@ -75,7 +78,7 @@ class TqDebugConfigurationProvider {
             program: assembly,
             args,
             cwd,
-            env: config.env,
+            env,
             console: config.console ?? 'internalConsole',
             stopAtEntry: !!config.stopAtEntry,
             // The debug console is for the output of the program: not for the modules and threads the runtime loads and ends.
