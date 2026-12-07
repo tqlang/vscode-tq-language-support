@@ -14,3 +14,4 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - Status bar item to choose the build file among the `build.toml` and `build.*.toml` of the folder (kept for the workspace); the language server and the build before debugging use it
 - Grammar: character literals (`'a'`, `'\n'`, `'\u{1F600}'`, `'''`), `catch`, `throw`, `defer`, `errdefer`, `not` (after `is`), the ternary `?` and `:`, and the types `char16` and `error`
 - Settings `tq.run.args` and `tq.run.env`: the arguments and the environment variables of the program when it is run (Ctrl+F5) or debugged (F5), also with no launch.json. In a launch configuration, `args` replaces the setting and `env` is added to it
+- Fix: `${workspaceFolder}` (and `${workspaceFolderBasename}`, `${userHome}`, `${env:NAME}`) in `buildFile` of a launch configuration and in `tq.server.buildFile` was used as written, and the build file was not found

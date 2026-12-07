@@ -9,11 +9,29 @@ const { parse } = require('smol-toml');
 const DEFAULT_OUT_DIR = '.tq-out';
 
 /**
+ * Replaces the variables of VS Code in a path of a setting or of a launch configuration: the editor does not do it for the settings,
+ * nor for a launch configuration before `resolveDebugConfiguration`. `${workspaceFolder}`, `${workspaceFolderBasename}`,
+ * `${userHome}` and `${env:NAME}`; any other is left as it is.
+ */
+function expandVariables(value, folder) {
+    if (typeof value !== 'string') return value;
+
+    return value.replace(/\$\{(workspaceFolderBasename|workspaceFolder|userHome|env:([^}]*))\}/g, (whole, name, variable) => {
+        switch (name) {
+            case 'workspaceFolder': return folder ?? whole;
+            case 'workspaceFolderBasename': return folder ? path.basename(folder) : whole;
+            case 'userHome': return require('os').homedir();
+            default: return process.env[variable] ?? '';
+        }
+    });
+}
+
+/**
  * The build file to use: the one asked for (relative to `folder`), or the build.toml of the folder.
  * @returns {string | undefined}
  */
 function findBuildFile(folder, configured) {
-    if (configured) return path.resolve(folder ?? '.', configured);
+    if (configured) return path.resolve(folder ?? '.', expandVariables(configured, folder));
 
     const candidate = path.join(folder ?? '.', 'build.toml');
     return fs.existsSync(candidate) ? candidate : undefined;
@@ -48,4 +66,4 @@ function runCompiler(command, args, buildFile, onOutput, extraArgs = []) {
     });
 }
 
-module.exports = { findBuildFile, readManifest, runCompiler, DEFAULT_OUT_DIR };
+module.exports = { expandVariables, findBuildFile, readManifest, runCompiler, DEFAULT_OUT_DIR };

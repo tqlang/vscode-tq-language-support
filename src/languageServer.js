@@ -6,6 +6,7 @@ const {
     CloseAction,
     State
 } = require('vscode-languageclient/node');
+const { expandVariables } = require('./build');
 
 /** Starts `tqc lsp`: the language server of the compiler, that reports the errors of the project. */
 class LanguageServer {
@@ -77,7 +78,7 @@ class LanguageServer {
     async startLanguageServer(context) {
         const config = vscode.workspace.getConfiguration('tq.server');
         // What the user chose in the status bar comes before the setting.
-        const buildFile = this.buildFiles.current() ?? config.get('buildFile');
+        const buildFile = this.buildFiles.current() ?? expandVariables(config.get('buildFile'), vscode.workspace.workspaceFolders?.[0]?.uri.fsPath);
 
         const args = [...config.get('args', []), 'lsp'];
         if (buildFile) args.push(`--build-file=${buildFile}`);
